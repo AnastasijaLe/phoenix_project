@@ -1,7 +1,11 @@
-defmodule Myapp.Media_crud do
+defmodule Myapp.MediaCrud do
   import Ecto.Query, warn: false
   alias Myapp.Repo
   alias Myapp.Media.Media
+  alias Myapp.Country.Country
+  alias Myapp.Genre.Genre
+  alias Myapp.MediaType.MediaType
+  alias Myapp.Director.Director
 
   def list_media do
     Repo.all(from m in Media, 
@@ -33,20 +37,19 @@ defmodule Myapp.Media_crud do
     Media.changeset(media, attrs)
   end
 
-
   def list_countries do
-    Repo.all(Myapp.Country)
+    Repo.all(Country)
   end
 
   def list_genres do
-    Repo.all(Myapp.Genre)
+    Repo.all(Genre)
   end
 
   def list_media_types do
-    Repo.all(Myapp.MediaType)
+    Repo.all(MediaType)
   end
 
   def list_directors do
-    Repo.all(Myapp.Director)
+    Repo.all(Director)
   end
 end

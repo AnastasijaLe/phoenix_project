@@ -1,0 +1,456 @@
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header -->
+    <div class="mb-10">
+      <h1 class="text-4xl font-bold text-gray-900 mb-2"> Media Library</h1>
+      <p class="text-gray-600">
+        Manage your media collection. Changes are visible to all users in real-time!
+        <span class="inline-flex items-center ml-2 px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">
+          <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+          </svg>
+          LIVE
+        </span>
+      </p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="mb-8">
+      <form phx-submit="search" phx-change="search" class="flex gap-3">
+        <div class="flex-grow relative">
+          <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input 
+            type="text" 
+            name="query" 
+            value={@search_query}
+            placeholder="Search media by title or description..."
+            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          />
+        </div>
+        <button 
+          type="submit"
+          class="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">
+          Search
+        </button>
+      </form>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Left Column: Add/Edit Form -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-xl shadow-md p-6 sticky top-8">
+          <%= if @edit_id do %>
+            <h2 class="text-2xl font-bold text-gray-800 mb-6"> Edit Media</h2>
+            
+            <form 
+              phx-submit="update"
+              phx-value-id={@edit_id}
+              class="space-y-5"
+              id="edit-form">
+              
+              <input type="hidden" name="id" value={@editing_media.id} />
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Title *</label>
+                <input 
+                  type="text" 
+                  name="media[title]" 
+                  value={@editing_media.title}
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                />
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                <textarea 
+                  name="media[description]" 
+                  rows="3"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                ><%= @editing_media.description %></textarea>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Release Date *</label>
+                  <input 
+                    type="date" 
+                    name="media[release_date]" 
+                    value={@editing_media.release_date}
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  />
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Image File</label>
+                  <select 
+                    name="media[img]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <option value="/images/posters/default-media.jpg">default-media.jpg</option>
+                    <option 
+                      value="/images/posters/brooklyn_99.jpg" 
+                      selected={@editing_media.img == "/images/posters/brooklyn_99.jpg"}>
+                      brooklyn_99.jpg
+                    </option>
+                    <option 
+                      value="/images/posters/kinos_journey.jpg" 
+                      selected={@editing_media.img == "/images/posters/kinos_journey.jpg"}>
+                      kinos_journey.jpg
+                    </option>
+                    <option 
+                      value="/images/posters/life_of_brian.jpg" 
+                      selected={@editing_media.img == "/images/posters/life_of_brian.jpg"}>
+                      life_of_brian.jpg
+                    </option>
+                    <option 
+                      value="/images/posters/parasite.jpg" 
+                      selected={@editing_media.img == "/images/posters/parasite.jpg"}>
+                      parasite.jpg
+                    </option>
+                    <option 
+                      value="/images/posters/spirited_away.jpg" 
+                      selected={@editing_media.img == "/images/posters/spirited_away.jpg"}>
+                      spirited_away.jpg
+                    </option>
+                    <option 
+                      value="/images/posters/stranger_things.jpg" 
+                      selected={@editing_media.img == "/images/posters/stranger_things.jpg"}>
+                      stranger_things.jpg
+                    </option>
+                    <option 
+                      value="/images/posters/zootopia.jpg" 
+                      selected={@editing_media.img == "/images/posters/zootopia.jpg"}>
+                      zootopia.jpg
+                    </option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Country</label>
+                  <select 
+                    name="media[country_id]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <%= for country <- @countries do %>
+                      <option 
+                        value={country.id} 
+                        selected={country.id == @editing_media.country_id}>
+                        <%= country.country_name %>
+                      </option>
+                    <% end %>
+                  </select>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Genre</label>
+                  <select 
+                    name="media[genre_id]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <%= for genre <- @genres do %>
+                      <option 
+                        value={genre.id} 
+                        selected={genre.id == @editing_media.genre_id}>
+                        <%= genre.genre_name %>
+                      </option>
+                    <% end %>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Media Type</label>
+                  <select 
+                    name="media[media_type_id]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <%= for type <- @media_types do %>
+                      <option 
+                        value={type.id} 
+                        selected={type.id == @editing_media.media_type_id}>
+                        <%= type.media_type %>
+                      </option>
+                    <% end %>
+                  </select>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Director</label>
+                  <select 
+                    name="media[director_id]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <%= for director <- @directors do %>
+                      <option 
+                        value={director.id} 
+                        selected={director.id == @editing_media.director_id}>
+                        <%= director.name %> <%= director.surname %>
+                      </option>
+                    <% end %>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="flex gap-3 pt-4">
+                <button 
+                  type="submit"
+                  class="flex-1 px-4 py-3 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors">
+                  Update Media
+                </button>
+                <button 
+                  type="button"
+                  phx-click="cancel_edit"
+                  class="px-4 py-3 bg-gray-200 text-gray-800 font-medium rounded-lg hover:bg-gray-300 transition-colors">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          <% else %>
+            <h2 class="text-2xl font-bold text-gray-800 mb-6"> Add New Media</h2>
+            
+            <form 
+              phx-submit="save"
+              class="space-y-5"
+              id="add-form">
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Title *</label>
+                <input 
+                  type="text" 
+                  name="media[title]" 
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                />
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                <textarea 
+                  name="media[description]" 
+                  rows="3"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                ></textarea>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Release Date *</label>
+                  <input 
+                    type="date" 
+                    name="media[release_date]" 
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  />
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Image File</label>
+                  <select 
+                    name="media[img]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <option value="/images/posters/default-media.jpg">default-media.jpg</option>
+                    <option value="/images/posters/brooklyn_99.jpg">brooklyn_99.jpg</option>
+                    <option value="/images/posters/kinos_journey.jpg">kinos_journey.jpg</option>
+                    <option value="/images/posters/life_of_brian.jpg">life_of_brian.jpg</option>
+                    <option value="/images/posters/parasite.jpg">parasite.jpg</option>
+                    <option value="/images/posters/spirited_away.jpg">spirited_away.jpg</option>
+                    <option value="/images/posters/stranger_things.jpg">stranger_things.jpg</option>
+                    <option value="/images/posters/zootopia.jpg">zootopia.jpg</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Country</label>
+                  <select 
+                    name="media[country_id]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <%= for country <- @countries do %>
+                      <option value={country.id}><%= country.country_name %></option>
+                    <% end %>
+                  </select>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Genre</label>
+                  <select 
+                    name="media[genre_id]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <%= for genre <- @genres do %>
+                      <option value={genre.id}><%= genre.genre_name %></option>
+                    <% end %>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Media Type</label>
+                  <select 
+                    name="media[media_type_id]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <%= for type <- @media_types do %>
+                      <option value={type.id}><%= type.media_type %></option>
+                    <% end %>
+                  </select>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Director</label>
+                  <select 
+                    name="media[director_id]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <%= for director <- @directors do %>
+                      <option value={director.id}><%= director.name %> <%= director.surname %></option>
+                    <% end %>
+                  </select>
+                </div>
+              </div>
+              
+              <button 
+                type="submit"
+                class="w-full px-4 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors mt-4">
+                Add to Library
+              </button>
+            </form>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Right Column: Media List -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <div class="flex justify-between items-center">
+              <h2 class="text-2xl font-bold text-gray-800">
+                Media Collection (<%= length(@media_list) %>)
+              </h2>
+              <span class="text-sm text-gray-500">
+                Real-time updates active
+              </span>
+            </div>
+          </div>
+          
+          <div class="divide-y divide-gray-200">
+            <%= if length(@media_list) == 0 do %>
+              <div class="py-12 text-center">
+                <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p class="text-gray-500 text-lg">No media items found. Add your first item!</p>
+              </div>
+            <% else %>
+              <%= for media <- @media_list do %>
+                <div 
+                  class="p-6 hover:bg-gray-50 transition-colors" 
+                  id={"media-#{media.id}"}>
+                  <div class="flex gap-6">
+                    <!-- Media Image -->
+                    <div class="flex-shrink-0">
+                      <img 
+                        src={media.img || "/images/posters/default-media.jpg"} 
+                        alt={media.title}
+                        class="w-32 h-48 object-cover rounded-lg shadow-md"
+                        onerror="this.src='/images/posters/default-media.jpg'"
+                      />
+                    </div>
+                    
+                    <!-- Media Details -->
+                    <div class="flex-grow">
+                      <div class="flex justify-between items-start">
+                        <div>
+                          <h3 class="text-xl font-bold text-gray-900 mb-1">
+                            <%= media.title %>
+                          </h3>
+                          <div class="flex items-center gap-3 text-gray-600 mb-3">
+                            <span class="flex items-center">
+                              <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                              </svg>
+                              <%= media.release_date %>
+                            </span>
+                            <span>•</span>
+                            <span><%= media.genre && media.genre.genre_name %></span>
+                            <span>•</span>
+                            <span><%= media.media_type && media.media_type.media_type %></span>
+                          </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="flex gap-2">
+                          <button 
+                            phx-click="start_edit" 
+                            phx-value-id={media.id}
+                            class="px-3 py-1.5 bg-blue-100 text-blue-700 text-sm font-medium rounded-lg hover:bg-blue-200 transition-colors">
+                            Edit
+                          </button>
+                          <button 
+                            phx-click="delete" 
+                            phx-value-id={media.id}
+                            data-confirm="Are you sure you want to delete this media?"
+                            class="px-3 py-1.5 bg-red-100 text-red-700 text-sm font-medium rounded-lg hover:bg-red-200 transition-colors">
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                      
+                      <p class="text-gray-700 mb-4">
+                        <%= if media.description do %>
+                          <%= media.description %>
+                        <% else %>
+                          <span class="text-gray-400 italic">No description provided</span>
+                        <% end %>
+                      </p>
+                      
+                      <div class="flex flex-wrap gap-2">
+                        <%= if media.country do %>
+                          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                            <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.73 6.974 6 7.5 6A1.5 1.5 0 019 7.5V8a2 2 0 004 0 2 2 0 011.523-1.943A5.977 5.977 0 0116 10c0 .34-.028.675-.083 1H15a2 2 0 00-2 2v2.197A5.973 5.973 0 0110 16v-2a2 2 0 00-2-2 2 2 0 01-2-2 2 2 0 00-1.668-1.973z" clip-rule="evenodd" />
+                            </svg>
+                            <%= media.country.country_name %>
+                          </span>
+                        <% end %>
+                        
+                        <%= if media.director do %>
+                          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                            <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                              <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                            </svg>
+                            <%= media.director.name %> <%= media.director.surname %>
+                          </span>
+                        <% end %>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+        
+        <!-- Real-time Notifications -->
+        <div class="mt-6">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div class="flex items-center">
+              <svg class="w-5 h-5 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+              </svg>
+              <div>
+                <h4 class="font-medium text-blue-800">Live Updates Active</h4>
+                <p class="text-blue-700 text-sm mt-1">
+                  When another user adds, edits, or deletes media, it will appear here immediately.
+                  Try opening this page in two different browser windows to test!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
