@@ -1,11 +1,11 @@
-defmodule Myapp.nedia_crud do
+defmodule Myapp.Media_crud do
   import Ecto.Query, warn: false
   alias Myapp.Repo
-  alias Myapp.Media
+  alias Myapp.Media.Media
 
   def list_media do
     Repo.all(from m in Media, 
-      preload: [:country, :genre, :media_type, :director],
+      preload: [:country, :genre, :media_type, :director])
   end
 
   def get_media!(id) do
