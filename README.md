@@ -1,18 +1,61 @@
-# Myapp
+# Filmu management
 
-To start your Phoenix server:
+## Komandas dalībnieki
+- Raivo
+- Anastasija
+- Renārs
 
-* Run `mix setup` to install and setup dependencies
-* Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
+## Projekta apraksts
 
-Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
+Projekts kalpo kā lokālās datubāzes managements, kurā ir iespējams apskatīt datubāzes elementus, kā arī pievienot datubāzes elementus un rediģēt datubāzes elementus
 
-Ready to run in production? Please [check our deployment guides](https://hexdocs.pm/phoenix/deployment.html).
+## Instrukcija projekta darbināšanai
 
-## Learn more
+Atkarībā no operētājsistēmas iegūt strādājošu Elixir un Erlang un pievienot sistēmas $PATH mainīgajam
 
-* Official website: https://www.phoenixframework.org/
-* Guides: https://hexdocs.pm/phoenix/overview.html
-* Docs: https://hexdocs.pm/phoenix
-* Forum: https://elixirforum.com/c/phoenix-forum
-* Source: https://github.com/phoenixframework/phoenix
+[`Erlang`](https://www.erlang.org/downloads)
+[`Elixir`](https://elixir-lang.org/install.html)
+
+```bash
+git clone https://github.com/AnastasijaLe/phoenix_project.git
+cd phoenix_project
+mix deps.get
+mix ecto.migrate
+mix run priv/repo/seeds.exs
+mix phx.server
+```
+
+#### Testa palaišana
+```bash
+mix test test/myapp_web/controllers/mediatext.exs
+```
+## Izmantotās bibliotēkas
+
+- Bibliotēkas kuras ir vajadzīgas priekš phoenix framework darbināšanai
+- Arpusējas bibliotēkas nav izmantotas
+
+## Ekrānšāviņš
+![title](images/Screenshot_20251220_184557.png)
+
+
+## Arhitektūras diagramma
+
+![Title](images/Screenshot_20251220_180509.png)
+![Title](images/Screenshot_20251220_180524.png)
+![Title](images/Screenshot_20251220_180532.png)
+![Title](images/Screenshot_20251220_180541.png)
+![Title](images/Screenshot_20251220_180548.png)
+
+## Salīdzinājuma tabula
+
+| Funkcijas | Django | Phoenix |
+|-----|-----|------|
+| Web framework | ✓ |✓|
+| Database interface | ✓ |✓|
+| More understandable structure | ✓ |✗|
+| MVC | ✓ | ✓ |
+| Programming language | Python | Elixir |
+| Heex(Html + embedded elixir) | ✗ | ✓ |
+| Live view | ✗ | ✓ |
+* Django live view https://django-liveview.andros.dev/ 
+    - Nav zināms vai ir saistīts ar oriģinālo django projektu
